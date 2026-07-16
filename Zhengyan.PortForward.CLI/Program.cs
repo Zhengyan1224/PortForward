@@ -436,7 +436,7 @@ internal static class Program
 
             Commands:
               config-path
-                  Print the config file path used by default.
+                  Print the effective config file path used by default.
 
               init [--force]
                   Create an empty config file compatible with Zhengyan.PortForward.GUI.
@@ -463,6 +463,13 @@ internal static class Program
             Environment:
               ZHENGYAN_PORTFORWARD_CONFIG
                   Overrides the default config path when --config is not supplied.
+
+            Default config lookup order:
+              1. --config / -c
+              2. ZHENGYAN_PORTFORWARD_CONFIG
+              3. appsettings.json next to the executable
+              4. config/appsettings.json next to the executable (legacy)
+              5. %AppData%/Zhengyan.PortForward/appsettings.json
             """);
     }
 

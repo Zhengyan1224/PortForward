@@ -82,8 +82,10 @@ GUI 和 CLI 使用完全相同的配置模型。默认配置路径由 `Zhengyan.
 
 1. CLI 显式传入 `--config <path>` 时，优先使用该路径。
 2. 环境变量 `ZHENGYAN_PORTFORWARD_CONFIG` 存在时，使用该环境变量指向的路径。
-3. 使用用户应用数据目录下的默认路径：`Zhengyan.PortForward/appsettings.json`。
-4. 为兼容旧版，如果默认路径不存在，但程序目录下的 `config/appsettings.json` 存在，则读取该旧路径。
+3. 如果程序所在目录下存在 `appsettings.json`，优先使用该路径，便于制作便携版。
+4. 为兼容旧版，如果程序目录下的 `config/appsettings.json` 存在，则读取该旧路径。
+5. 如果程序所在目录下没有配置文件且不适合写入，则使用用户应用数据目录下的默认路径：`Zhengyan.PortForward/appsettings.json`。
+6. 如果以上路径都不存在，但程序所在目录可写，则新配置默认写入程序所在目录下的 `appsettings.json`。
 
 推荐通过 CLI 查看当前默认配置路径：
 

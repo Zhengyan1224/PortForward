@@ -14,7 +14,7 @@
     Background="#F3F6FB">
   <Window.Styles>
     <Style Selector="Button">
-      <Setter Property="Padding" Value="16,10" />
+      <Setter Property="Padding" Value="14,8" />
       <Setter Property="CornerRadius" Value="10" />
       <Setter Property="FontWeight" Value="SemiBold" />
       <Setter Property="Background" Value="#FFFFFF" />
@@ -47,8 +47,8 @@
     </Style>
 
     <Style Selector="TextBox">
-      <Setter Property="MinHeight" Value="40" />
-      <Setter Property="Padding" Value="12,8" />
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Padding" Value="10,6" />
       <Setter Property="Background" Value="#FFFFFF" />
       <Setter Property="BorderBrush" Value="#CBD5E1" />
       <Setter Property="BorderThickness" Value="1" />
@@ -60,7 +60,7 @@
       <Setter Property="BorderBrush" Value="#DCE4EE" />
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="CornerRadius" Value="18" />
-      <Setter Property="Padding" Value="20" />
+      <Setter Property="Padding" Value="16" />
     </Style>
 
     <Style Selector="Border.summary-card">
@@ -68,8 +68,8 @@
       <Setter Property="BorderBrush" Value="#D8E3F0" />
       <Setter Property="BorderThickness" Value="1" />
       <Setter Property="CornerRadius" Value="14" />
-      <Setter Property="Padding" Value="18,14" />
-      <Setter Property="MinHeight" Value="88" />
+      <Setter Property="Padding" Value="14,10" />
+      <Setter Property="MinHeight" Value="72" />
     </Style>
 
     <Style Selector="TextBlock.section-title">
@@ -87,14 +87,14 @@
     </Style>
 
     <Style Selector="StackPanel.form-field">
-      <Setter Property="Spacing" Value="6" />
+      <Setter Property="Spacing" Value="4" />
     </Style>
   </Window.Styles>
 
-  <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
-    <Grid Margin="18" RowDefinitions="Auto,Auto,*" RowSpacing="18">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+    <Grid Margin="16" RowDefinitions="Auto,Auto,*" RowSpacing="14">
       <Border Grid.Row="0" Classes="surface-card">
-        <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="18">
+        <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="14">
           <StackPanel Grid.Row="0" Spacing="6">
             <TextBlock FontSize="30" FontWeight="Bold" Foreground="#0F172A" Text="Zhengyan.PortForward.GUI" />
             <TextBlock Classes="muted" FontSize="14" Text="SSH 本地端口转发管理台" />
@@ -104,8 +104,8 @@
               Grid.Row="1"
               Orientation="Horizontal"
               HorizontalAlignment="Right"
-              ItemSpacing="12"
-              LineSpacing="12"
+              ItemSpacing="10"
+              LineSpacing="10"
               ItemsAlignment="End">
             <Button Classes="secondary" Click="SaveConfig_Click" Content="保存配置" />
             <Button Classes="primary" Click="AddServer_Click" Content="新增服务器" />
@@ -114,9 +114,9 @@
           <WrapPanel
               Grid.Row="2"
               Orientation="Horizontal"
-              ItemWidth="280"
-              ItemSpacing="14"
-              LineSpacing="14">
+              ItemWidth="220"
+              ItemSpacing="10"
+              LineSpacing="10">
             <Border Classes="summary-card">
               <StackPanel Spacing="4">
                 <TextBlock Classes="muted" Text="服务器数量" />
@@ -159,8 +159,8 @@
         <TabControl.ItemTemplate>
           <DataTemplate x:DataType="viewModels:ServerTabViewModel">
             <Border
-                MinWidth="150"
-                Padding="14,10"
+                MinWidth="130"
+                Padding="12,8"
                 Background="{Binding ServerStatusSurfaceBrush}"
                 BorderBrush="#D8E3F0"
                 BorderThickness="1"
@@ -182,11 +182,10 @@
 
         <TabControl.ContentTemplate>
           <DataTemplate x:DataType="viewModels:ServerTabViewModel">
-            <ScrollViewer HorizontalScrollBarVisibility="Auto">
-              <Grid RowDefinitions="Auto,*" RowSpacing="16">
+            <Grid RowDefinitions="Auto,*" RowSpacing="14">
                 <Border Grid.Row="0" Classes="surface-card">
-                  <StackPanel Spacing="18">
-                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                  <StackPanel Spacing="14">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
                       <StackPanel Spacing="6">
                         <TextBlock Classes="section-title" Text="服务器配置" />
                         <TextBlock Classes="muted" Text="{Binding ServerSubtitle}" TextWrapping="Wrap" />
@@ -205,7 +204,7 @@
                       </Border>
                     </Grid>
 
-                    <WrapPanel Orientation="Horizontal" ItemWidth="300" ItemSpacing="14" LineSpacing="12">
+                    <WrapPanel Orientation="Horizontal" ItemWidth="220" ItemSpacing="10" LineSpacing="10">
                       <StackPanel Classes="form-field">
                         <TextBlock Classes="muted" Text="显示名称" />
                         <TextBox Text="{Binding DisplayName}" />
@@ -237,7 +236,7 @@
                       </StackPanel>
                     </WrapPanel>
 
-                    <WrapPanel Orientation="Horizontal" ItemSpacing="12" LineSpacing="12">
+                    <WrapPanel Orientation="Horizontal" ItemSpacing="10" LineSpacing="10">
                       <Button Classes="secondary" Click="TestConnection_Click" Content="测试连接" Tag="{Binding}" />
                       <Button Classes="primary" Click="StartAllMappings_Click" Content="全部启动" Tag="{Binding}" />
                       <Button Classes="quiet" Click="StopAllMappings_Click" Content="全部停止" Tag="{Binding}" />
@@ -245,7 +244,7 @@
                     </WrapPanel>
 
                     <Border
-                        Padding="12,10"
+                        Padding="10,8"
                         Background="#F8FAFC"
                         BorderBrush="#E2E8F0"
                         BorderThickness="1"
@@ -256,7 +255,7 @@
                 </Border>
 
                 <Border Grid.Row="1" Classes="surface-card">
-                  <Grid RowDefinitions="Auto,Auto,*" RowSpacing="14">
+                  <Grid RowDefinitions="Auto,Auto,*" RowSpacing="12">
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                       <StackPanel Spacing="6">
                         <TextBlock Classes="section-title" Text="端口映射" />
@@ -273,7 +272,7 @@
 
                     <Border
                         Grid.Row="1"
-                        Padding="14,10"
+                        Padding="12,8"
                         Background="#F8FBFF"
                         BorderBrush="#D8E3F0"
                         BorderThickness="1"
@@ -307,7 +306,7 @@
 
                                   <Border
                                       Grid.Column="1"
-                                      Padding="10,6"
+                                      Padding="8,5"
                                       Background="{Binding StatusSurfaceBrush}"
                                       CornerRadius="999">
                                     <TextBlock
@@ -317,7 +316,7 @@
                                   </Border>
                                 </Grid>
 
-                                <WrapPanel Orientation="Horizontal" ItemWidth="240" ItemSpacing="10" LineSpacing="10">
+                                <WrapPanel Orientation="Horizontal" ItemWidth="200" ItemSpacing="8" LineSpacing="8">
                                   <StackPanel Classes="form-field">
                                     <TextBlock Classes="muted" Text="名称" />
                                     <TextBox Text="{Binding Name}" />
@@ -341,14 +340,14 @@
 
                                 <TextBlock Classes="muted" Text="启动后将保持该映射与当前服务器会话联动。" TextWrapping="Wrap" />
 
-                                <WrapPanel Orientation="Horizontal" HorizontalAlignment="Right" ItemSpacing="8" LineSpacing="8">
+                                <WrapPanel Orientation="Horizontal" ItemSpacing="8" LineSpacing="8">
                                   <Button Classes="primary" Click="StartMapping_Click" Content="启动" Tag="{Binding}" />
                                   <Button Classes="quiet" Click="StopMapping_Click" Content="停止" Tag="{Binding}" />
                                   <Button Classes="danger" Click="DeleteMapping_Click" Content="删除" Tag="{Binding}" />
                                 </WrapPanel>
 
                                 <Border
-                                    Padding="12,10"
+                                    Padding="10,8"
                                     Background="#FFF5F5"
                                     BorderBrush="#FECACA"
                                     BorderThickness="1"
@@ -364,8 +363,7 @@
                     </ItemsControl>
                   </Grid>
                 </Border>
-              </Grid>
-            </ScrollViewer>
+            </Grid>
           </DataTemplate>
         </TabControl.ContentTemplate>
       </TabControl>
